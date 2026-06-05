@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover,maximum-scale=1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Ynson Property">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#030509">
+<meta name="description" content="Ynson Property — 曾垠升. Find your dream home in Malaysia. WhatsApp: 011-1140 9590">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23c49535'/><text y='.9em' font-size='72' x='14'>🏙</text></svg>">
+<title>Ynson Property · 曾垠升</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Noto+Serif+SC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+:root{
+  --bg:#030509;--bg2:#060810;--bg3:#090c18;--bg4:#0c1020;
+  --gold:#c49535;--gold2:#e5b250;--gold3:#f5cf7a;
+  --gb:rgba(196,149,53,.20);--g0:rgba(196,149,53,.04);--g1:rgba(196,149,53,.11);
+  --glass:rgba(255,255,255,.032);--glass2:rgba(255,255,255,.058);--glass3:rgba(255,255,255,.088);
+  --br:rgba(255,255,255,.062);--br2:rgba(255,255,255,.10);
+  --t1:#edf2ff;--t2:#8a97ba;--t3:#48526e;
+  --blue:#3b70ee;--teal:#22c9b0;--rose:#ef6464;--em:#2fd494;--amb:#f0a010;
+  --r:18px;--rm:14px;--rs:10px;--rx:8px;
+  --fn:"Bricolage Grotesque",sans-serif;--zh:"Noto Serif SC",serif;
+  --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);
+}
+html,body{height:100%;background:var(--bg);color:var(--t1);font-family:var(--fn);overflow:hidden;line-height:1}
+::-webkit-scrollbar{width:2px}::-webkit-scrollbar-thumb{background:var(--gold);border-radius:1px}
+
+/* ─── SHELL ─── */
+#app{height:100%;display:flex;flex-direction:column;max-width:430px;margin:0 auto;background:var(--bg);overflow:hidden;position:relative}
+
+/* ─── AMBIENT BG ─── */
+.amb{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(85px);animation:of ease-in-out infinite}
+.o1{width:380px;height:380px;background:radial-gradient(circle,rgba(59,112,238,.12),transparent 70%);top:-14%;left:-24%;animation-duration:16s}
+.o2{width:290px;height:290px;background:radial-gradient(circle,rgba(196,149,53,.09),transparent 70%);top:50%;right:-18%;animation-duration:13s;animation-delay:-6s}
+.o3{width:240px;height:240px;background:radial-gradient(circle,rgba(34,201,176,.07),transparent 70%);bottom:20%;left:8%;animation-duration:19s;animation-delay:-11s}
+@keyframes of{0%,100%{transform:translate(0,0)}33%{transform:translate(16px,-30px)}66%{transform:translate(-13px,20px)}}
+
+/* ─── SPLASH ─── */
+#splash{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity 1s,transform 1s}
+#splash.out{opacity:0;transform:scale(1.1);pointer-events:none}
+.sp-logo{width:100px;height:100px;border-radius:28px;background:linear-gradient(145deg,var(--gold),var(--gold2));display:flex;align-items:center;justify-content:center;font-size:2.8rem;margin-bottom:1.8rem;animation:sp-p 2s ease-in-out infinite}
+@keyframes sp-p{0%,100%{box-shadow:0 0 40px rgba(196,149,53,.3)}50%{box-shadow:0 0 100px rgba(196,149,53,.65)}}
+.sp-br{font-size:1.6rem;font-weight:800;letter-spacing:.04em;background:linear-gradient(120deg,var(--t1) 30%,var(--gold2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sp-sub{font-family:var(--zh);font-size:.84rem;color:var(--t3);margin-top:.36rem;letter-spacing:.16em}
+.sp-bar{margin-top:3rem;width:160px;height:2px;background:var(--bg3);border-radius:1px;overflow:hidden}
+.sp-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));animation:sp-f 2.3s ease forwards}
+@keyframes sp-f{from{width:0}to{width:100%}}
+.sp-hint{margin-top:2rem;font-size:.72rem;color:var(--t3);letter-spacing:.06em;animation:fade-in 1s 1.5s both}
+@keyframes fade-in{from{opacity:0}to{opacity:1}}
+
+/* ─── STATUS BAR ─── */
+.sbar{padding:calc(var(--st)+10px) 1.4rem 7px;display:flex;justify-content:space-between;align-items:center;flex-shrink:0;z-index:10;position:relative}
+.stm{font-size:.74rem;font-weight:700}
+.sicons{display:flex;gap:.28rem;align-items:center;font-size:.65rem}
+
+/* ─── SCROLL AREA ─── */
+#cnt{flex:1;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;z-index:1;position:relative;padding-bottom:calc(70px + var(--sb))}
+
+/* ─── BOTTOM NAV ─── */
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;padding:6px 0 calc(var(--sb)+5px);background:rgba(3,5,9,.94);backdrop-filter:blur(36px) saturate(180%);border-top:1px solid var(--br);z-index:100;display:flex;justify-content:space-around}
+.ni{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:.26rem .4rem;border-radius:var(--rs);min-width:44px;transition:all .2s}
+.ni-ic{font-size:1.18rem;transition:transform .2s}
+.ni-lb{font-size:.5rem;font-weight:700;letter-spacing:.04em;color:var(--t3);text-transform:uppercase;transition:color .2s}
+.ni.on .ni-lb{color:var(--gold)}.ni.on .ni-ic{transform:translateY(-2px)}
+.ni-d{width:3px;height:3px;border-radius:50%;background:var(--gold);margin:0 auto;opacity:0;transition:opacity .2s}.ni.on .ni-d{opacity:1}
+
+/* ─── PAGES ─── */
+.pg{display:none;animation:pg-in .28s cubic-bezier(.25,.46,.45,.94) both}
+.pg.on{display:block}
+@keyframes pg-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── SECTION HDR ─── */
+.sh{display:flex;align-items:center;justify-content:space-between;padding:1.1rem 1.2rem .52rem}
+.sh-t{font-size:.86rem;font-weight:700;letter-spacing:.02em}
+.sh-m{font-size:.68rem;color:var(--gold);font-weight:600;cursor:pointer}
+
+/* ─── CHIP ─── */
+.chip{display:inline-flex;align-items:center;gap:.16rem;font-size:.62rem;color:var(--t2);background:var(--glass);border:1px solid var(--br);padding:.17rem .42rem;border-radius:50px;white-space:nowrap}
+
+/* ─── PILLS ─── */
+.pills{display:flex;gap:.4rem;padding:0 1.2rem .78rem;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.pills::-webkit-scrollbar{display:none}
+.pl{padding:.34rem .8rem;border-radius:50px;font-size:.66rem;font-weight:600;background:var(--glass);border:1px solid var(--br);color:var(--t2);cursor:pointer;transition:all .17s;white-space:nowrap;flex-shrink:0}
+.pl.on{background:var(--g1);border-color:var(--gb);color:var(--gold)}
+
+/* ─── STATUS TAGS ─── */
+.stag{padding:.24rem .52rem;border-radius:50px;font-size:.58rem;font-weight:700;letter-spacing:.04em}
+.s-hot{background:rgba(239,100,100,.15);border:1px solid rgba(239,100,100,.3);color:#fca5a5}
+.s-av{background:rgba(47,212,148,.15);border:1px solid rgba(47,212,148,.3);color:#6ee7b7}
+.s-new{background:rgba(59,112,238,.15);border:1px solid rgba(59,112,238,.3);color:#93c5fd}
+.s-sold{background:rgba(90,90,90,.16);border:1px solid rgba(130,130,130,.2);color:#888}
+.s-lux{background:rgba(196,149,53,.15);border:1px solid rgba(196,149,53,.3);color:var(--gold2)}
+
+/* ─── BUTTONS ─── */
+.btn{padding:.6rem .5rem;border-radius:var(--rx);border:none;cursor:pointer;font-family:var(--fn);font-size:.73rem;font-weight:700;transition:all .17s;display:flex;align-items:center;justify-content:center;gap:.24rem}
+.btn:active{transform:scale(.95)}
+.b-g{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000}
+.b-gh{background:var(--glass2);color:var(--t1);border:1px solid var(--br)}
+.b-wa{background:rgba(37,211,102,.11);color:#25d366;border:1px solid rgba(37,211,102,.2)}
+.b-bl{background:rgba(59,112,238,.11);color:var(--blue);border:1px solid rgba(59,112,238,.2)}
+.b-ro{background:rgba(239,100,100,.09);color:var(--rose);border:1px solid rgba(239,100,100,.17)}
+.b-em{background:rgba(47,212,148,.09);color:var(--em);border:1px solid rgba(47,212,148,.17)}
+
+/* ─── FORM ─── */
+.fg{margin-bottom:.76rem}
+.fl{font-size:.62rem;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.09em;margin-bottom:.25rem;display:block}
+.fi{width:100%;background:var(--glass2);border:1px solid var(--br);border-radius:var(--rx);padding:.6rem .8rem;color:var(--t1);font-family:var(--fn);font-size:.84rem;outline:none;transition:border-color .2s}
+.fi:focus{border-color:var(--gb)}.fi::placeholder{color:var(--t3)}
+.fr2{display:grid;grid-template-columns:1fr 1fr;gap:.46rem}
+.fsel{appearance:none;cursor:pointer}
+.f-sv{width:100%;padding:.76rem;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;border:none;border-radius:var(--rm);font-family:var(--fn);font-size:.86rem;font-weight:700;cursor:pointer;margin-top:.3rem;transition:opacity .2s}
+.f-sv:active{opacity:.8}
+.f-cn{width:100%;padding:.56rem;background:none;border:none;color:var(--t3);font-family:var(--fn);font-size:.76rem;cursor:pointer;text-align:center;margin-top:.18rem}
+
+/* ─── MODAL SHEET ─── */
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.8);backdrop-filter:blur(16px);z-index:500;display:none;align-items:flex-end;justify-content:center}
+.mo.on{display:flex}
+.ms{background:var(--bg2);border-radius:24px 24px 0 0;border:1px solid var(--br2);border-bottom:none;padding:1.4rem 1.2rem calc(var(--sb)+1.4rem);width:100%;max-width:430px;max-height:92vh;overflow-y:auto;animation:ms-up .3s cubic-bezier(.25,.46,.45,.94) both}
+@keyframes ms-up{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.ms-h{width:32px;height:4px;background:var(--br2);border-radius:2px;margin:0 auto 1.3rem}
+.ms-t{font-size:.98rem;font-weight:700;margin-bottom:1rem}
+
+/* ─── TOAST ─── */
+.toast{position:fixed;top:calc(var(--st)+56px);left:50%;transform:translateX(-50%) translateY(-140px);background:rgba(5,7,14,.97);border:1px solid var(--br2);border-radius:14px;padding:.58rem .98rem;z-index:9998;backdrop-filter:blur(24px);transition:transform .38s cubic-bezier(.34,1.56,.64,1);font-size:.76rem;font-weight:600;white-space:nowrap;display:flex;align-items:center;gap:.38rem;max-width:340px}
+.toast.on{transform:translateX(-50%) translateY(0)}
+
+/* ════════ HOME PAGE ════════ */
+.pc{margin:.5rem 1.2rem 0;background:linear-gradient(140deg,rgba(9,12,24,.97),rgba(13,17,38,.97));border:1px solid var(--br2);border-radius:22px;padding:1.4rem;position:relative;overflow:hidden}
+.pc::before{content:"";position:absolute;inset:0;background:linear-gradient(150deg,rgba(196,149,53,.05),transparent 55%);pointer-events:none}
+.pc-hd{display:flex;gap:.86rem;align-items:center;margin-bottom:1rem}
+.av{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#111d48,#1b2d68);border:2px solid var(--gb);display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative}
+.av-zh{font-family:var(--zh);font-size:1.35rem;color:var(--gold2);font-weight:700}
+.av::after{content:"";position:absolute;inset:-4px;border-radius:22px;border:1.5px solid var(--gold);opacity:.18;border-style:dashed}
+.pi-n{font-family:var(--zh);font-size:1.12rem;font-weight:700;line-height:1.2}
+.pi-en{font-size:.7rem;color:var(--t2);font-weight:500;margin-top:.05rem}
+.pi-r{font-size:.64rem;color:var(--gold);font-weight:700;letter-spacing:.07em;text-transform:uppercase;margin-top:.22rem;display:flex;align-items:center;gap:.2rem}
+.pi-r::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--gold);animation:bl 2s infinite}
+@keyframes bl{0%,100%{opacity:1}50%{opacity:.2}}
+.pi-c{font-size:.68rem;color:var(--t3);margin-top:.12rem}
+.bg2{display:grid;grid-template-columns:1fr 1fr;gap:.46rem}
+.bg2+.bg2{margin-top:.46rem}
+
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:.46rem;padding:.82rem 1.2rem 0}
+.sc{background:var(--glass);border:1px solid var(--br);border-radius:var(--rm);padding:.7rem .5rem;text-align:center}
+.sv{font-size:1.18rem;font-weight:800;color:var(--gold)}
+.sl{font-size:.56rem;color:var(--t3);text-transform:uppercase;letter-spacing:.05em;margin-top:.12rem}
+
+.qcard{margin:.8rem 1.2rem 0;background:linear-gradient(135deg,rgba(196,149,53,.07),rgba(59,112,238,.05));border:1px solid var(--gb);border-radius:var(--rm);padding:.8rem .96rem}
+.qt{font-size:.76rem;color:var(--t2);line-height:1.65;font-style:italic}
+.qt::before{content:"\201C";font-size:1.75rem;color:var(--gold);line-height:0;vertical-align:-.38rem;margin-right:.12rem;font-family:Georgia,serif}
+.qa{font-size:.62rem;color:var(--t3);margin-top:.34rem;text-align:right}
+
+.wbars{padding:0 1.2rem;display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.wb{display:flex;flex-direction:column;align-items:center;gap:2px}
+.wbb{width:100%;background:var(--bg3);border-radius:3px;height:40px;position:relative;overflow:hidden}
+.wbf{position:absolute;bottom:0;left:0;right:0;border-radius:3px;background:linear-gradient(to top,var(--gold),var(--gold2));transition:height .9s cubic-bezier(.34,1.56,.64,1)}
+.wbl{font-size:.5rem;color:var(--t3);font-weight:700;text-transform:uppercase}
+.wbl.tod{color:var(--gold)}
+
+.goal-list{padding:0 1.2rem;display:flex;flex-direction:column;gap:.46rem}
+.goal{background:var(--glass);border:1px solid var(--br);border-radius:var(--rx);padding:.66rem .84rem;display:flex;align-items:center;gap:.6rem}
+.g-ic{font-size:.96rem;width:22px;text-align:center;flex-shrink:0}
+.g-in{flex:1}
+.g-nm{font-size:.76rem;font-weight:600}
+.g-sb{font-size:.62rem;color:var(--t3);margin-top:.05rem}
+.g-bar{height:3px;background:rgba(255,255,255,.05);border-radius:2px;margin-top:.3rem;overflow:hidden}
+.g-bf{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.g-pct{font-size:.62rem;font-weight:700;color:var(--gold)}
+
+.inst-b{margin:.8rem 1.2rem 0;background:linear-gradient(135deg,rgba(196,149,53,.1),rgba(59,112,238,.07));border:1px solid var(--gb);border-radius:var(--rm);padding:.84rem .96rem;display:flex;align-items:center;gap:.7rem}
+.ib-ic{font-size:1.4rem;flex-shrink:0}
+.ib-tx{flex:1}
+.ib-t{font-size:.76rem;font-weight:700;margin-bottom:.07rem}
+.ib-s{font-size:.62rem;color:var(--t3);line-height:1.4}
+.ib-btn{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;border:none;padding:.42rem .82rem;border-radius:50px;font-family:var(--fn);font-size:.67rem;font-weight:700;cursor:pointer;white-space:nowrap;flex-shrink:0}
+
+/* ════════ BROWSE ════════ */
+.srch{margin:0 1.2rem .84rem;background:var(--glass2);border:1px solid var(--br2);border-radius:var(--rm);padding:.58rem .84rem;display:flex;align-items:center;gap:.5rem}
+.srch input{flex:1;background:none;border:none;outline:none;color:var(--t1);font-family:var(--fn);font-size:.84rem}
+.srch input::placeholder{color:var(--t3)}
+
+.feat{margin:0 1.2rem;border-radius:22px;overflow:hidden;position:relative;height:220px;cursor:pointer;transition:transform .22s}
+.feat:active{transform:scale(.98)}
+.feat-bg{position:absolute;inset:0;width:100%;height:100%}
+.feat-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(3,5,9,.97) 0%,rgba(3,5,9,.2) 56%,transparent 100%)}
+.feat-badge{position:absolute;top:.72rem;left:.72rem;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;padding:.24rem .62rem;border-radius:50px;font-size:.59rem;font-weight:800;letter-spacing:.05em}
+.feat-c{position:absolute;bottom:.82rem;left:.86rem;right:.86rem}
+.feat-price{font-size:1.42rem;font-weight:900;color:#fff}
+.feat-name{font-size:.82rem;font-weight:700;color:rgba(255,255,255,.92);margin-top:.07rem}
+.feat-loc{font-size:.66rem;color:rgba(255,255,255,.45);margin-top:.05rem}
+.feat-tags{display:flex;gap:.3rem;margin-top:.5rem;flex-wrap:wrap}
+
+.hscr{display:flex;gap:.7rem;padding:0 1.2rem;overflow-x:auto;scrollbar-width:none;-ms-overflow-style:none}
+.hscr::-webkit-scrollbar{display:none}
+.hc{min-width:182px;background:var(--bg3);border:1px solid var(--br);border-radius:18px;overflow:hidden;cursor:pointer;transition:all .22s;flex-shrink:0}
+.hc:active{transform:scale(.97)}
+.hc-img{height:116px;position:relative;overflow:hidden}
+.hc-ib{width:100%;height:100%}
+.hc-ov{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 44%,rgba(9,12,24,.97))}
+.hc-pr{position:absolute;bottom:.5rem;left:.6rem;font-size:.9rem;font-weight:800;color:#fff}
+.hc-st{position:absolute;top:.44rem;left:.44rem}
+.hc-bod{padding:.64rem .7rem}
+.hc-nm{font-size:.73rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:.09rem}
+.hc-lc{font-size:.6rem;color:var(--t3)}
+.hc-chips{display:flex;gap:.2rem;margin-top:.36rem;flex-wrap:wrap}
+
+/* ════════ LISTING CARD ════════ */
+.lcards{padding:0 1.2rem;display:flex;flex-direction:column;gap:.82rem}
+.lc{background:var(--bg3);border:1px solid var(--br);border-radius:20px;overflow:hidden;cursor:pointer;transition:all .22s;position:relative}
+.lc:active{transform:scale(.98)}
+.lc-img{height:165px;position:relative;overflow:hidden}
+.lc-ib{width:100%;height:100%}
+.lc-ov{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 34%,rgba(9,12,24,.98))}
+.lc-tags{position:absolute;top:.6rem;left:.6rem;display:flex;gap:.3rem}
+.lc-fav{position:absolute;top:.6rem;right:.6rem;width:27px;height:27px;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.77rem;border:none;transition:all .17s}
+.lc-p{position:absolute;bottom:.6rem;left:.6rem}
+.lc-price{font-size:1.06rem;font-weight:800;color:#fff}
+.lc-psub{font-size:.57rem;color:rgba(255,255,255,.44)}
+.lc-bod{padding:.84rem}
+.lc-nm{font-size:.85rem;font-weight:700;margin-bottom:.12rem}
+.lc-dv{font-size:.6rem;color:var(--t3);margin-bottom:.48rem}
+.lc-meta{display:flex;gap:.3rem;flex-wrap:wrap}
+.lc-acts{display:flex;gap:.36rem;margin-top:.6rem}
+.la{flex:1;padding:.38rem;border-radius:var(--rx);border:none;cursor:pointer;font-family:var(--fn);font-size:.62rem;font-weight:600;transition:all .15s}
+.la-e{background:rgba(59,112,238,.1);color:var(--blue);border:1px solid rgba(59,112,238,.17)}
+.la-s{background:rgba(196,149,53,.1);color:var(--gold);border:1px solid rgba(196,149,53,.17)}
+.la-d{background:rgba(239,100,100,.08);color:var(--rose);border:1px solid rgba(239,100,100,.15)}
+.la-v{background:rgba(47,212,148,.08);color:var(--em);border:1px solid rgba(47,212,148,.15)}
+
+/* ════════ PAGE HEADER ════════ */
+.ph{padding:.96rem 1.2rem .6rem;display:flex;align-items:center;justify-content:space-between}
+.pt{font-size:1.18rem;font-weight:800}
+.add-btn{width:28px;height:28px;background:linear-gradient(135deg,var(--gold),var(--gold2));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.98rem;color:#000;cursor:pointer;border:none;flex-shrink:0}
+
+/* ════════ DETAIL FULLSCREEN ════════ */
+.dp{display:none;position:fixed;inset:0;background:var(--bg);z-index:200;overflow-y:auto;max-width:430px;left:50%;transform:translateX(-50%);animation:pg-in .28s ease both}
+.dp.on{display:block}
+.dp-bk{position:fixed;top:calc(var(--st)+10px);left:calc(50% - 203px);z-index:210;background:rgba(3,5,9,.86);backdrop-filter:blur(14px);border:1px solid var(--br);border-radius:50%;width:35px;height:35px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.86rem}
+.dp-sr{position:fixed;top:calc(var(--st)+10px);right:calc(50% - 203px);z-index:210;background:rgba(3,5,9,.86);backdrop-filter:blur(14px);border:1px solid var(--br);border-radius:50%;width:35px;height:35px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:.84rem}
+.dp-gal{height:250px;position:relative;overflow:hidden}
+.dp-galb{width:100%;height:100%}
+.dp-galo{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,var(--bg) 100%)}
+.dp-cnt{padding:1.05rem;padding-bottom:96px}
+.dp-pr{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:.16rem}
+.dp-price{font-size:1.55rem;font-weight:900}
+.dp-nm{font-size:.9rem;font-weight:700;margin-bottom:.13rem}
+.dp-dv{font-size:.68rem;color:var(--t3);margin-bottom:.82rem}
+.dp-chips{display:flex;flex-wrap:wrap;gap:.27rem;margin-bottom:.98rem}
+.dp-stt{font-size:.67rem;font-weight:700;color:var(--t3);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.58rem}
+.dp-hg{display:grid;grid-template-columns:1fr 1fr;gap:.38rem}
+.dp-hi{background:var(--glass);border:1px solid var(--br);border-radius:var(--rx);padding:.56rem .66rem}
+.dp-hil{font-size:.57rem;color:var(--t3);margin-bottom:.12rem}
+.dp-hiv{font-size:.75rem;font-weight:700}.dp-hiv.g{color:var(--em)}
+.dp-sc{display:flex;align-items:center;gap:.66rem;background:linear-gradient(135deg,rgba(196,149,53,.07),transparent);border:1px solid var(--gb);border-radius:var(--rx);padding:.68rem .84rem}
+.dp-sn{font-size:1.78rem;font-weight:900;color:var(--gold);line-height:1}
+.dp-mrt{display:inline-flex;align-items:center;gap:.27rem;background:rgba(59,112,238,.09);border:1px solid rgba(59,112,238,.17);padding:.27rem .66rem;border-radius:50px;font-size:.67rem;color:var(--blue);font-weight:600}
+.dp-fac{display:flex;flex-wrap:wrap;gap:.36rem}
+.dp-fi{background:var(--glass2);border:1px solid var(--br);border-radius:50px;padding:.25rem .58rem;font-size:.64rem;color:var(--t2)}
+.dp-inq{background:var(--glass);border:1px solid var(--br);border-radius:var(--rm);padding:1rem;margin-bottom:1rem}
+.dp-inq-t{font-size:.78rem;font-weight:700;margin-bottom:.72rem}
+
+/* ════════ LEADS ════════ */
+.ll-list{padding:0 1.2rem;display:flex;flex-direction:column;gap:.5rem}
+.ll{background:var(--glass);border:1px solid var(--br);border-radius:var(--rm);padding:.84rem;display:flex;gap:.6rem;cursor:pointer;transition:all .17s}
+.ll:active{transform:scale(.97);background:var(--glass2)}
+.ll-av{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#111d48,#1b2d68);display:flex;align-items:center;justify-content:center;font-size:.84rem;font-weight:700;flex-shrink:0;color:var(--gold2)}
+.ll-in{flex:1}
+.ll-n{font-size:.82rem;font-weight:700}
+.ll-b{font-size:.67rem;color:var(--gold);font-weight:600}
+.ll-a{font-size:.6rem;color:var(--t3);margin-top:.05rem}
+.ll-f{font-size:.58rem;color:var(--blue);margin-top:.2rem}
+.ll-d{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:.18rem}
+.d-hot{background:var(--rose)}.d-warm{background:var(--amb)}.d-cold{background:var(--blue)}
+
+/* ════════ GROWTH ════════ */
+.gh{margin:0 1.2rem;background:linear-gradient(140deg,rgba(9,12,24,.97),rgba(13,17,38,.97));border:1px solid var(--br2);border-radius:20px;padding:1.2rem}
+.gxp-l{font-size:.6rem;color:var(--t3);text-transform:uppercase;letter-spacing:.1em}
+.gxp-v{font-size:1.92rem;font-weight:900;color:var(--gold)}
+.g-lv{display:inline-flex;align-items:center;gap:.36rem;background:var(--g1);border:1px solid var(--gb);padding:.27rem .76rem;border-radius:50px;font-size:.67rem;font-weight:700;color:var(--gold);margin-top:.36rem}
+.g-xb{height:5px;background:var(--bg4);border-radius:3px;margin-top:.56rem;overflow:hidden}
+.g-xbf{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:3px;transition:width 1.2s cubic-bezier(.34,1.56,.64,1)}
+.g-xn{display:flex;justify-content:space-between;margin-top:.22rem;font-size:.57rem;color:var(--t3)}
+.gg{display:grid;grid-template-columns:1fr 1fr;gap:.56rem;padding:.8rem 1.2rem 0}
+.gc{background:var(--glass);border:1px solid var(--br);border-radius:var(--rm);padding:.84rem;cursor:pointer;transition:all .17s}
+.gc:active{transform:scale(.96);background:var(--glass2)}
+.gc-ic{font-size:1.26rem;margin-bottom:.32rem}
+.gc-n{font-size:.73rem;font-weight:700}
+.gc-x{font-size:.6rem;color:var(--gold);font-weight:600;margin:.05rem 0}
+.gc-v{font-size:1.22rem;font-weight:800;margin-top:.2rem}
+.gc-v span{font-size:.57rem;color:var(--t3);font-weight:400}
+.gc-b{height:3px;background:var(--bg4);border-radius:2px;margin-top:.38rem;overflow:hidden}
+.gc-bf{height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:2px}
+
+/* ════════ VISION ════════ */
+.vgrid{padding:0 1.2rem;display:grid;grid-template-columns:1fr 1fr;gap:.68rem}
+.vc{border-radius:20px;overflow:hidden;position:relative;cursor:pointer;transition:transform .22s;aspect-ratio:1}
+.vc:active{transform:scale(.97)}
+.vc-bg{position:absolute;inset:0;width:100%;height:100%}
+.vc-ov{position:absolute;inset:0;background:linear-gradient(to bottom,transparent 25%,rgba(3,5,9,.93))}
+.vc-c{position:absolute;bottom:0;left:0;right:0;padding:.64rem}
+.vc-ic{font-size:1.34rem;margin-bottom:.13rem}
+.vc-n{font-size:.77rem;font-weight:700;color:#fff}
+.vc-s{font-size:.59rem;color:rgba(255,255,255,.45)}
+.vadd{background:var(--glass);border:2px dashed var(--br2);border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;cursor:pointer;transition:all .2s;aspect-ratio:1}
+.vadd:active{border-color:var(--gold)}
+.vadd span{font-size:1.26rem;color:var(--t3)}
+.vadd p{font-size:.6rem;color:var(--t3);font-weight:600}
+
+/* ════════ ANALYTICS ════════ */
+.anag{padding:0 1.2rem;display:grid;grid-template-columns:1fr 1fr;gap:.56rem}
+.ac{background:var(--glass);border:1px solid var(--br);border-radius:var(--rm);padding:.84rem}
+.ac-ic{font-size:1.06rem;margin-bottom:.26rem}
+.ac-v{font-size:1.58rem;font-weight:800}
+.ac-l{font-size:.56rem;color:var(--t3);text-transform:uppercase;letter-spacing:.07em;margin-top:.06rem}
+.ac-tr{font-size:.6rem;font-weight:600;margin-top:.17rem}
+.ac-tr.up{color:var(--em)}.ac-tr.dn{color:var(--rose)}
+.ai-sum{margin:.82rem 1.2rem 0;background:linear-gradient(135deg,rgba(59,112,238,.07),rgba(34,201,176,.05));border:1px solid rgba(59,112,238,.13);border-radius:20px;padding:1rem}
+.ai-sh{display:flex;align-items:center;gap:.46rem;margin-bottom:.6rem}
+.ai-d{width:6px;height:6px;border-radius:50%;background:var(--blue);animation:bl 2s infinite}
+.ai-st{font-size:.77rem;font-weight:700}
+.ai-stx{font-size:.74rem;color:var(--t2);line-height:1.65}
+.gen-btn{width:calc(100% - 2.4rem);margin:.82rem 1.2rem 0;padding:.66rem;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;border:none;border-radius:var(--rm);font-family:var(--fn);font-size:.78rem;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.34rem;transition:opacity .2s}
+.gen-btn:active{opacity:.8}
+
+/* ════════ BRAND / ABOUT ════════ */
+.brand{margin:0 1.2rem;background:linear-gradient(140deg,rgba(9,12,24,.97),rgba(13,17,38,.97));border:1px solid var(--br2);border-radius:22px;padding:1.48rem;text-align:center}
+.br-av{width:72px;height:72px;border-radius:20px;background:linear-gradient(135deg,#111d48,#1b2d68);border:2.5px solid var(--gb);display:flex;align-items:center;justify-content:center;margin:0 auto .86rem;font-family:var(--zh);font-size:1.5rem;color:var(--gold2);font-weight:700;position:relative}
+.br-av::after{content:"";position:absolute;inset:-5px;border-radius:25px;border:1.5px solid var(--gold);opacity:.2;border-style:dashed}
+.br-n{font-family:var(--zh);font-size:1.14rem;font-weight:700;margin-bottom:.14rem}
+.br-r{font-size:.66rem;color:var(--gold);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.52rem}
+.br-tx{font-size:.77rem;color:var(--t2);line-height:1.65;margin-bottom:.84rem}
+.soc{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap}
+.sb{padding:.42rem .9rem;border-radius:50px;font-size:.7rem;font-weight:600;border:none;cursor:pointer;font-family:var(--fn);transition:all .17s}
+.sb:active{transform:scale(.95)}
+.sb-wa{background:rgba(37,211,102,.11);color:#25d366;border:1px solid rgba(37,211,102,.19)}
+.sb-ig{background:var(--g1);color:var(--gold);border:1px solid var(--gb)}
+.sb-fb{background:rgba(59,112,238,.11);color:var(--blue);border:1px solid rgba(59,112,238,.19)}
+
+.rev{background:var(--glass);border:1px solid var(--br);border-radius:var(--rm);padding:.9rem 1rem}
+.rev-s{color:var(--gold);font-size:.79rem;margin-bottom:.32rem}
+.rev-t{font-size:.76rem;color:var(--t2);line-height:1.6;font-style:italic;margin-bottom:.48rem}
+.rev-n{font-size:.68rem;font-weight:600}
+.rev-d{font-size:.59rem;color:var(--t3)}
+
+/* ════════ AI ASSISTANT ════════ */
+.ai-box{margin:0 1.2rem;background:var(--bg3);border:1px solid var(--br2);border-radius:20px;overflow:hidden}
+.ai-hdr{padding:.8rem .92rem;border-bottom:1px solid var(--br);display:flex;align-items:center;gap:.6rem}
+.ai-avt{width:28px;height:28px;border-radius:9px;background:linear-gradient(135deg,var(--blue),#7c3aed);display:flex;align-items:center;justify-content:center;font-size:.78rem;flex-shrink:0}
+.ai-nm{font-size:.78rem;font-weight:700}
+.ai-sts{font-size:.6rem;color:var(--em);display:flex;align-items:center;gap:.18rem}
+.ai-sts::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--em);animation:bl 2s infinite}
+.ai-msgs{padding:.86rem;display:flex;flex-direction:column;gap:.6rem;min-height:152px;max-height:228px;overflow-y:auto}
+.am{max-width:86%;padding:.56rem .78rem;border-radius:12px;font-size:.76rem;line-height:1.6}
+.am-ai{background:rgba(59,112,238,.09);border:1px solid rgba(59,112,238,.13);align-self:flex-start;border-bottom-left-radius:3px}
+.am-u{background:var(--g1);border:1px solid var(--gb);align-self:flex-end;border-bottom-right-radius:3px}
+.ai-ir{padding:.7rem .92rem;border-top:1px solid var(--br);display:flex;gap:.5rem}
+.ai-inp{flex:1;background:var(--glass);border:1px solid var(--br);border-radius:var(--rx);padding:.5rem .74rem;color:var(--t1);font-family:var(--fn);font-size:.76rem;outline:none;transition:border-color .2s}
+.ai-inp:focus{border-color:var(--gb)}
+.ai-snd{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#000;border:none;padding:.5rem .9rem;border-radius:var(--rx);cursor:pointer;font-weight:700;font-size:.73rem;font-family:var(--fn);transition:opacity .2s;white-space:nowrap}
+.ai-snd:active{opacity:.8}
+.ai-sugg{display:flex;flex-direction:column;gap:.42rem;margin:0 1.2rem}
+.as{background:var(--glass);border:1px solid var(--br);padding:.6rem .84rem;border-radius:var(--rx);color:var(--t2);font-size:.73rem;text-align:left;cursor:pointer;transition:all .17s;font-family:var(--fn)}
+.as:active{background:var(--glass2);border-color:var(--gb);color:var(--t1)}
+
+/* ════════ APPOINTMENT ════════ */
+.apt-dates{padding:0 1.2rem;display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.ad{display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer;padding:.36rem .14rem;border-radius:var(--rx);border:1px solid transparent;transition:all .17s}
+.ad.sel{background:var(--g1);border-color:var(--gb)}
+.ad-d{font-size:.53rem;color:var(--t3);font-weight:700;text-transform:uppercase}
+.ad-n{font-size:.8rem;font-weight:700}
+.ad.sel .ad-d,.ad.sel .ad-n{color:var(--gold)}
+.t-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:.42rem;padding:0 1.2rem}
+.ts{background:var(--glass);border:1px solid var(--br);border-radius:var(--rx);padding:.52rem .32rem;text-align:center;font-size:.72rem;font-weight:600;color:var(--t2);cursor:pointer;transition:all .17s}
+.ts.sel{background:var(--g1);border-color:var(--gb);color:var(--gold)}
+.ts.na{opacity:.28;cursor:not-allowed}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="sp-logo">🏙</div>
+  <div class="sp-br">YNSON PROPERTY</div>
+  <div class="sp-sub">曾垠升 · 未来地产顾问</div>
+  <div class="sp-bar"><div class="sp-fill"></div></div>
+  <div class="sp-hint">📱 Installable · Works Offline · Share with Anyone</div>
+</div>
+
+<div id="app">
+<div class="amb"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div></div>
+<div class="sbar"><div class="stm" id="stm">9:41</div><div class="sicons"><span>●●●</span><span style="font-size:.59rem">WiFi</span><span>🔋</span></div></div>
+
+<div id="cnt">
+
+<!-- ══ HOME ══ -->
+<div class="pg on" id="pg-home">
+  <div class="pc">
+    <div class="pc-hd">
+      <div class="av"><div class="av-zh">曾</div></div>
+      <div>
+        <div class="pi-n">曾垠升</div>
+        <div class="pi-en">Ynson Chen</div>
+        <div class="pi-r">Future Property Consultant</div>
+        <div class="pi-c">📞 011-1140 9590</div>
+      </div>
+    </div>
+    <div class="bg2">
+      <button class="btn b-g" onclick="callMe()">📞 Call</button>
+      <button class="btn b-wa" onclick="waMe()">💬 WhatsApp</button>
+    </div>
+    <div class="bg2">
+      <button class="btn b-gh" onclick="goTab('browse')">🔍 Browse</button>
+      <button class="btn b-bl" onclick="goTab('appt')">📅 Book Appt</button>
+    </div>
+  </div>
+
+  <div class="inst-b" id="inst-b">
+    <div class="ib-ic">📲</div>
+    <div class="ib-tx">
+      <div class="ib-t">Install App on Your Phone</div>
+      <div class="ib-s">Customers & friends can download this app free. Works like a real app!</div>
+    </div>
+    <button class="ib-btn" onclick="installApp()">Install</button>
+  </div>
+
+  <div class="stats3">
+    <div class="sc"><div class="sv" id="hs-l">2</div><div class="sl">Listings</div></div>
+    <div class="sc"><div class="sv" id="hs-ld">3</div><div class="sl">Leads</div></div>
+    <div class="sc"><div class="sv">72%</div><div class="sl">Growth</div></div>
+  </div>
+
+  <div class="qcard"><div class="qt" id="qt-t">The best investment on earth is earth.</div><div class="qa" id="qt-a">— Louis Glickman</div></div>
+
+  <div class="sh"><span class="sh-t">📊 Weekly Activity</span><span class="sh-m">This Week</span></div>
+  <div class="wbars">
+    <div class="wb"><div class="wbb"><div class="wbf" style="height:0" data-h="45%"></div></div><div class="wbl">M</div></div>
+    <div class="wb"><div class="wbb"><div class="wbf" style="height:0" data-h="70%"></div></div><div class="wbl">T</div></div>
+    <div class="wb"><div class="wbb"><div class="wbf" style="height:0" data-h="55%"></div></div><div class="wbl">W</div></div>
+    <div class="wb"><div class="wbb"><div class="wbf" style="height:0" data-h="80%"></div></div><div class="wbl">T</div></div>
+    <div class="wb"><div class="wbb"><div class="wbf" style="height:0" data-h="60%"></div></div><div class="wbl">F</div></div>
+    <div class="wb"><div class="wbb"><div class="wbf" style="height:0" data-h="90%"></div></div><div class="wbl tod">S</div></div>
+    <div class="wb"><div class="wbb"><div class="wbf" style="height:0" data-h="30%"></div></div><div class="wbl">S</div></div>
+  </div>
+
+  <div class="sh"><span class="sh-t">🎯 Current Goals</span></div>
+  <div class="goal-list">
+    <div class="goal"><div class="g-ic">📚</div><div class="g-in"><div class="g-nm">Study Property Law — REN Exam</div><div class="g-sb">Target: Pass by Q4 2025</div><div class="g-bar"><div class="g-bf" style="width:65%"></div></div></div><div class="g-pct">65%</div></div>
+    <div class="goal"><div class="g-ic">🏃</div><div class="g-in"><div class="g-nm">Morning Run 5km/day</div><div class="g-sb">4 of 7 days this week</div><div class="g-bar"><div class="g-bf" style="width:57%"></div></div></div><div class="g-pct">57%</div></div>
+    <div class="goal"><div class="g-ic">🏠</div><div class="g-in"><div class="g-nm">Close First Property Deal</div><div class="g-sb">3 active leads in pipeline</div><div class="g-bar"><div class="g-bf" style="width:30%"></div></div></div><div class="g-pct">30%</div></div>
+  </div>
+  <div style="height:16px"></div>
+</div>
+
+<!-- ══ BROWSE (CUSTOMER) ══ -->
+<div class="pg" id="pg-browse">
+  <div class="ph"><div class="pt">🔍 Browse</div></div>
+  <div class="srch"><span style="font-size:.88rem;color:var(--t3)">🔍</span><input id="srch-i" placeholder="Search properties, area, developer..." oninput="doSearch()"></div>
+  <div class="pills">
+    <div class="pl on" onclick="fC('all',this)">All</div>
+    <div class="pl" onclick="fC('hot',this)">🔥 Hot</div>
+    <div class="pl" onclick="fC('new',this)">🆕 New</div>
+    <div class="pl" onclick="fC('available',this)">✅ Available</div>
+    <div class="pl" onclick="fC('lux',this)">💎 Luxury</div>
+    <div class="pl" onclick="fC('condo',this)">🏢 Condo</div>
+    <div class="pl" onclick="fC('landed',this)">🏡 Landed</div>
+  </div>
+  <div style="padding:0 1.2rem .44rem;font-size:.61rem;color:var(--t3);font-weight:700;letter-spacing:.09em;text-transform:uppercase">⭐ Property of the Week</div>
+  <div class="feat" onclick="openDp(1)">
+    <div class="feat-bg" style="background:linear-gradient(145deg,#0c1835 0%,#122050 42%,#091628 100%)"></div>
+    <div class="feat-ov"></div>
+    <div class="feat-badge">🏆 Featured Pick</div>
+    <div class="feat-c">
+      <div class="feat-price">RM 395,000</div>
+      <div class="feat-name">Skyworld Bukit Jalil — Sky Awani 5</div>
+      <div class="feat-loc">📍 Bukit Jalil, Kuala Lumpur</div>
+      <div class="feat-tags"><span class="chip">🛏 3 Bed</span><span class="chip">📐 926 sqft</span><span class="chip">🚇 LRT 400m</span><span class="stag s-av">✅ Available</span></div>
+    </div>
+  </div>
+  <div class="sh"><span class="sh-t">🔥 Hot Listings</span></div>
+  <div class="hscr" id="hot-s"></div>
+  <div class="sh"><span class="sh-t">🆕 Latest Projects</span></div>
+  <div class="hscr" id="new-s"></div>
+  <div class="sh"><span class="sh-t">💎 Luxury Picks</span></div>
+  <div class="hscr" id="lux-s"></div>
+  <div class="sh"><span class="sh-t">🏙 All Properties</span></div>
+  <div class="lcards" id="cust-c" style="margin-bottom:1rem"></div>
+  <div style="height:16px"></div>
+</div>
+
+<!-- ══ AGENT LISTINGS ══ -->
+<div class="pg" id="pg-listings">
+  <div class="ph"><div class="pt">🏠 My Listings</div><button class="add-btn" onclick="openAddMo()">＋</button></div>
+  <div class="pills">
+    <div class="pl on" onclick="fA('all',this)">All</div>
+    <div class="pl" onclick="fA('available',this)">Available</div>
+    <div class="pl" onclick="fA('hot',this)">🔥 Hot</div>
+    <div class="pl" onclick="fA('new',this)">New</div>
+    <div class="pl" onclick="fA('sold',this)">Sold</div>
+  </div>
+  <div class="lcards" id="agent-c"></div>
+  <div style="height:16px"></div>
+</div>
+
+<!-- ══ LEADS ══ -->
+<div class="pg" id="pg-leads">
+  <div class="ph"><div class="pt">👥 My Leads</div><button class="add-btn" onclick="openLeadMo()">＋</button></div>
+  <div class="ll-list" id="ll-list"></div>
+  <div style="height:16px"></div>
+</div>
+
+<!-- ══ GROWTH ══ -->
+<div class="pg" id="pg-growth">
+  <div class="ph"><div class="pt">⚡ Growth</div></div>
+  <div class="gh">
+    <div class="gxp-l">Total XP Earned</div>
+    <div class="gxp-v" id="gxp-v">1,640</div>
+    <div class="g-lv">🏅 Level 8 — Property Explorer</div>
+    <div class="g-xb"><div class="g-xbf" id="g-xbf" style="width:0%"></div></div>
+    <div class="g-xn"><span>1,640 XP</span><span>Next: Lv.9 → 2,000 XP</span></div>
+  </div>
+  <div class="gg">
+    <div class="gc" onclick="addXP('study',20,'gv-st','hrs')"><div class="gc-ic">📖</div><div class="gc-n">Study Hours</div><div class="gc-x">+20 XP/session</div><div class="gc-v" id="gv-st">14 <span>hrs</span></div><div class="gc-b"><div class="gc-bf" style="width:70%"></div></div></div>
+    <div class="gc" onclick="addXP('res',25,'gv-rs','sessions')"><div class="gc-ic">🔍</div><div class="gc-n">Property Research</div><div class="gc-x">+25 XP/session</div><div class="gc-v" id="gv-rs">8 <span>sessions</span></div><div class="gc-b"><div class="gc-bf" style="width:50%"></div></div></div>
+    <div class="gc" onclick="addXP('run',15,'gv-rn','km')"><div class="gc-ic">🏃</div><div class="gc-n">Running</div><div class="gc-x">+15 XP/km</div><div class="gc-v" id="gv-rn">23 <span>km</span></div><div class="gc-b"><div class="gc-bf" style="width:60%"></div></div></div>
+    <div class="gc" onclick="addXP('wo',15,'gv-wo','sessions')"><div class="gc-ic">💪</div><div class="gc-n">Workout</div><div class="gc-x">+15 XP/session</div><div class="gc-v" id="gv-wo">5 <span>sessions</span></div><div class="gc-b"><div class="gc-bf" style="width:35%"></div></div></div>
+    <div class="gc" onclick="addXP('bk',30,'gv-bk','books')"><div class="gc-ic">📚</div><div class="gc-n">Books Read</div><div class="gc-x">+30 XP/book</div><div class="gc-v" id="gv-bk">2 <span>books</span></div><div class="gc-b"><div class="gc-bf" style="width:40%"></div></div></div>
+    <div class="gc" onclick="addXP('cl',10,'gv-cl','calls')"><div class="gc-ic">📞</div><div class="gc-n">Client Calls</div><div class="gc-x">+10 XP/call</div><div class="gc-v" id="gv-cl">12 <span>calls</span></div><div class="gc-b"><div class="gc-bf" style="width:80%"></div></div></div>
+  </div>
+  <div style="height:16px"></div>
+</div>
+
+<!-- ══ VISION ══ -->
+<div class="pg" id="pg-vision">
+  <div class="ph"><div class="pt">✨ My Vision</div></div>
+  <div style="padding:0 1.2rem .5rem;font-size:.73rem;color:var(--t3);font-style:italic">"Build the life you have always imagined."</div>
+  <div class="vgrid">
+    <div class="vc" onclick="toast('🏰','Dream home: Landed in KL Hills by 28')"><div class="vc-bg" style="background:linear-gradient(145deg,#111d48,#0c2e5e)"></div><div class="vc-ov"></div><div class="vc-c"><div class="vc-ic">🏰</div><div class="vc-n">Dream Home</div><div class="vc-s">Landed, KL</div></div></div>
+    <div class="vc" onclick="toast('🚗','Dream car: BMW M4 Competition by 27')"><div class="vc-bg" style="background:linear-gradient(145deg,#281608,#482408)"></div><div class="vc-ov"></div><div class="vc-c"><div class="vc-ic">🚗</div><div class="vc-n">Dream Car</div><div class="vc-s">BMW M4</div></div></div>
+    <div class="vc" onclick="toast('💰','Income: RM 20k/month by 2026')"><div class="vc-bg" style="background:linear-gradient(145deg,#08180c,#0c2e18)"></div><div class="vc-ov"></div><div class="vc-c"><div class="vc-ic">💰</div><div class="vc-n">Income Goal</div><div class="vc-s">RM 20k/month</div></div></div>
+    <div class="vc" onclick="toast('🏆','Career: Licensed REN Agent 2025')"><div class="vc-bg" style="background:linear-gradient(145deg,#180c28,#281848)"></div><div class="vc-ov"></div><div class="vc-c"><div class="vc-ic">🏆</div><div class="vc-n">Top Agent</div><div class="vc-s">REN Licensed</div></div></div>
+    <div class="vc" onclick="toast('✈️','Travel 4 countries/year')"><div class="vc-bg" style="background:linear-gradient(145deg,#0c1828,#183048)"></div><div class="vc-ov"></div><div class="vc-c"><div class="vc-ic">✈️</div><div class="vc-n">Travel Life</div><div class="vc-s">4 trips/year</div></div></div>
+    <div class="vadd" onclick="toast('➕','Add your vision!')"><span>＋</span><p>Add Vision</p></div>
+  </div>
+  <div style="height:16px"></div>
+</div>
+
+<!-- ══ ANALYTICS ══ -->
+<div class="pg" id="pg-analytics">
+  <div class="ph"><div class="pt">📈 Analytics</div></div>
+  <div style="padding:0 1.2rem .34rem;font-size:.61rem;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.08em">This Week</div>
+  <div class="anag">
+    <div class="ac"><div class="ac-ic">📞</div><div class="ac-v">12</div><div class="ac-l">Calls</div><div class="ac-tr up">↑ +4 vs last wk</div></div>
+    <div class="ac"><div class="ac-ic">🏠</div><div class="ac-v">2</div><div class="ac-l">Listings</div><div class="ac-tr up">↑ Active</div></div>
+    <div class="ac"><div class="ac-ic">📖</div><div class="ac-v">14</div><div class="ac-l">Study Hrs</div><div class="ac-tr up">↑ On track</div></div>
+    <div class="ac"><div class="ac-ic">🏃</div><div class="ac-v">23km</div><div class="ac-l">Running</div><div class="ac-tr up">↑ +3km</div></div>
+    <div class="ac"><div class="ac-ic">👥</div><div class="ac-v">3</div><div class="ac-l">Leads</div><div class="ac-tr up">↑ 1 new</div></div>
+    <div class="ac"><div class="ac-ic">⚡</div><div class="ac-v">1,640</div><div class="ac-l">XP Earned</div><div class="ac-tr up">↑ +220</div></div>
+  </div>
+  <button class="gen-btn" onclick="genSum()">✨ Generate AI Weekly Summary</button>
+  <div class="ai-sum">
+    <div class="ai-sh"><div class="ai-d"></div><div class="ai-st">AI Weekly Summary</div></div>
+    <div class="ai-stx" id="ai-stx">Tap above to generate your personalised AI summary.</div>
+  </div>
+  <div style="height:16px"></div>
+</div>
+
+<!-- ══ ABOUT / BRAND ══ -->
+<div class="pg" id="pg-brand">
+  <div class="ph"><div class="pt">👤 About Me</div></div>
+  <div class="brand">
+    <div class="br-av">曾</div>
+    <div class="br-n">曾垠升 · Ynson Chen</div>
+    <div class="br-r">Future Property Consultant</div>
+    <div class="br-tx">Helping people find their dream homes and smart investment opportunities across Malaysia. Every property tells a story — let me help you write yours. 🏡</div>
+    <div style="font-size:.7rem;color:var(--t3);margin-bottom:.84rem">📞 011-1140 9590 · Kuala Lumpur, Malaysia</div>
+    <div class="soc">
+      <button class="sb sb-wa" onclick="waMe()">💬 WhatsApp</button>
+      <button class="sb sb-ig" onclick="toast('📸','Follow @ynson.property')">📸 Instagram</button>
+      <button class="sb sb-fb" onclick="toast('👍','Like: Ynson Property')">👍 Facebook</button>
+    </div>
+    <button class="btn b-g" style="width:100%;margin-top:.84rem" onclick="callMe()">📞 Call Now — 011-1140 9590</button>
+  </div>
+  <div class="sh"><span class="sh-t">⭐ Client Reviews</span></div>
+  <div style="padding:0 1.2rem;display:flex;flex-direction:column;gap:.58rem">
+    <div class="rev"><div class="rev-s">★★★★★</div><div class="rev-t">Ynson was extremely responsive and guided me every step as a first-time buyer. Professional and very patient!</div><div class="rev-n">Ahmad Faiz</div><div class="rev-d">First Home · Bukit Jalil · 2024</div></div>
+    <div class="rev"><div class="rev-s">★★★★★</div><div class="rev-t">Very knowledgeable. Found me the perfect condo within budget with zero pressure. Highly recommended!</div><div class="rev-n">Jenny Lim</div><div class="rev-d">Upgrade · Mont Kiara · 2024</div></div>
+    <div class="rev"><div class="rev-s">★★★★★</div><div class="rev-t">Professional, helpful, and always honest. Great communication throughout. Already referred 3 friends!</div><div class="rev-n">Raj Kumar</div><div class="rev-d">Investment · Johor Bahru · 2024</div></div>
+    <div class="rev"><div class="rev-s">★★★★☆</div><div class="rev-t">Super responsive — replied in minutes and arranged a viewing the very next day. Very smooth experience overall.</div><div class="rev-n">Sarah Tan</div><div class="rev-d">Condo · Petaling Jaya · 2024</div></div>
+  </div>
+  <div style="height:16px"></div>
+</div>
+
+<!-- ══ AI ASSISTANT ══ -->
+<div class="pg" id="pg-ai">
+  <div class="ph"><div class="pt">🤖 AI Assistant</div></div>
+  <div style="padding:0 1.2rem .48rem;font-size:.74rem;color:var(--t2);line-height:1.65">Ask me anything about Malaysian property — I will find the best options for you instantly.</div>
+  <div class="ai-box">
+    <div class="ai-hdr">
+      <div class="ai-avt">🤖</div>
+      <div><div class="ai-nm">Ynson Property AI</div><div class="ai-sts">Always here to help</div></div>
+    </div>
+    <div class="ai-msgs" id="ai-msgs">
+      <div class="am am-ai">Hi! I am your smart property assistant. Ask me about condos, budgets, MRT access, investment ROI, or market insights. Try the quick questions below! 🏙️</div>
+    </div>
+    <div class="ai-ir">
+      <input class="ai-inp" id="ai-inp" placeholder="Ask about Malaysian property..." onkeydown="if(event.key==='Enter')sendAI()">
+      <button class="ai-snd" onclick="sendAI()">Send</button>
+    </div>
+  </div>
+  <div style="padding:.66rem 1.2rem .38rem;font-size:.6rem;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.09em">Quick Questions</div>
+  <div class="ai-sugg">
+    <button class="as" onclick="askAI('What condo under RM500k near MRT?')">💬 What condo under RM500k near MRT?</button>
+    <button class="as" onclick="askAI('Is Johor Bahru a good investment now?')">📊 Is Johor Bahru a good investment?</button>
+    <button class="as" onclick="askAI('Best area for first-time buyer in KL?')">🏠 Best area for first-time buyer in KL?</button>
+    <button class="as" onclick="askAI('What is the ROI for Bukit Jalil?')">📈 ROI for Bukit Jalil condos?</button>
+    <button class="as" onclick="askAI('Show me 3 bedroom properties')">🛏 Show me 3-bedroom properties</button>
+    <button class="as" onclick="askAI('How to get a home loan in Malaysia?')">🏦 How to get a home loan?</button>
+  </div>
+  <div style="height:16px"></div>
+</div>
+
+<!-- ══ APPOINTMENT ══ -->
+<div class="pg" id="pg-appt">
+  <div class="ph"><div class="pt">📅 Book Viewing</div></div>
+  <div style="padding:0 1.2rem .5rem;font-size:.75rem;color:var(--t2);line-height:1.65">Choose a date and time to book your property viewing with Ynson. Confirmed via WhatsApp.</div>
+  <div style="padding:0 1.2rem .34rem;font-size:.61rem;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.09em">Select Date</div>
+  <div class="apt-dates" id="apt-dates"></div>
+  <div style="padding:.84rem 1.2rem .34rem;font-size:.61rem;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.09em">Select Time Slot</div>
+  <div class="t-slots">
+    <div class="ts" onclick="selTs(this)">9:00 AM</div>
+    <div class="ts" onclick="selTs(this)">10:00 AM</div>
+    <div class="ts na">11:00 AM</div>
+    <div class="ts" onclick="selTs(this)">2:00 PM</div>
+    <div class="ts" onclick="selTs(this)">3:00 PM</div>
+    <div class="ts na">4:00 PM</div>
+    <div class="ts" onclick="selTs(this)">5:00 PM</div>
+    <div class="ts" onclick="selTs(this)">6:00 PM</div>
+    <div class="ts na">7:00 PM</div>
+  </div>
+  <div style="padding:.84rem 1.2rem .34rem;font-size:.61rem;color:var(--t3);font-weight:700;text-transform:uppercase;letter-spacing:.09em">Your Details</div>
+  <div style="padding:0 1.2rem;display:flex;flex-direction:column;gap:.46rem">
+    <input class="fi" id="ap-n" placeholder="Full name">
+    <input class="fi" id="ap-p" placeholder="Phone number">
+    <input class="fi" id="ap-pr" placeholder="Property interested in (optional)">
+    <textarea class="fi" id="ap-nt" rows="2" placeholder="Special requests..." style="resize:none"></textarea>
+  </div>
+  <button class="f-sv" style="margin:1rem 1.2rem 0;width:calc(100% - 2.4rem)" onclick="bookAppt()">📅 Confirm Booking via WhatsApp</button>
+  <div style="height:16px"></div>
+</div>
+
+</div><!-- /cnt -->
+
+<!-- BOTTOM NAV -->
+<div class="nav">
+  <div class="ni on" onclick="goTab('home')" id="ni-home"><div class="ni-ic">🏠</div><div class="ni-lb">Home</div><div class="ni-d"></div></div>
+  <div class="ni" onclick="goTab('browse')" id="ni-browse"><div class="ni-ic">🔍</div><div class="ni-lb">Browse</div><div class="ni-d"></div></div>
+  <div class="ni" onclick="goTab('listings')" id="ni-listings"><div class="ni-ic">🏙</div><div class="ni-lb">Listings</div><div class="ni-d"></div></div>
+  <div class="ni" onclick="goTab('leads')" id="ni-leads"><div class="ni-ic">👥</div><div class="ni-lb">Leads</div><div class="ni-d"></div></div>
+  <div class="ni" onclick="goTab('growth')" id="ni-growth"><div class="ni-ic">⚡</div><div class="ni-lb">Growth</div><div class="ni-d"></div></div>
+  <div class="ni" onclick="goTab('ai')" id="ni-ai"><div class="ni-ic">🤖</div><div class="ni-lb">AI</div><div class="ni-d"></div></div>
+  <div class="ni" onclick="goTab('brand')" id="ni-brand"><div class="ni-ic">👤</div><div class="ni-lb">About</div><div class="ni-d"></div></div>
+</div>
+</div><!-- /app -->
+
+<!-- ══ DETAIL PAGE ══ -->
+<div class="dp" id="dp">
+  <div class="dp-bk" onclick="closeDp()">←</div>
+  <div class="dp-sr" onclick="shareProp()">↑</div>
+  <div class="dp-gal"><div id="dp-galb" style="width:100%;height:100%;background:linear-gradient(145deg,#0c1835,#122050)"></div><div class="dp-galo"></div></div>
+  <div class="dp-cnt">
+    <div class="dp-pr"><div class="dp-price" id="dp-price">RM 395,000</div><div id="dp-stag" class="stag s-av">✅ Available</div></div>
+    <div class="dp-nm" id="dp-nm">Property</div>
+    <div class="dp-dv" id="dp-dv">Developer · Location</div>
+    <div class="dp-chips" id="dp-chips"></div>
+    <div class="dp-stt">💯 Investment Score</div>
+    <div class="dp-sc" style="margin-bottom:1rem">
+      <div><div class="dp-sn" id="dp-sn">88</div><div style="font-size:.57rem;color:var(--t3);text-transform:uppercase;letter-spacing:.08em">/ 100</div></div>
+      <div><div style="font-size:.77rem;font-weight:700">Strong Investment Pick</div><div style="font-size:.69rem;color:var(--t2);margin-top:.08rem" id="dp-sd">High demand area with strong rental yield</div></div>
+    </div>
+    <div class="dp-stt">🏠 Property Highlights</div>
+    <div class="dp-hg" id="dp-hg" style="margin-bottom:1rem"></div>
+    <div class="dp-stt">🏊 Facilities</div>
+    <div class="dp-fac" id="dp-fac" style="margin-bottom:1rem"></div>
+    <div class="dp-stt">🚇 Transport Access</div>
+    <div id="dp-mrt" style="margin-bottom:1rem"></div>
+    <div class="dp-stt">📝 Description</div>
+    <div style="font-size:.77rem;color:var(--t2);line-height:1.7;margin-bottom:1rem" id="dp-desc"></div>
+    <div class="dp-stt">📌 Agent Notes</div>
+    <div style="background:rgba(196,149,53,.06);border:1px solid var(--gb);border-radius:var(--rx);padding:.68rem .84rem;font-size:.75rem;color:var(--t2);line-height:1.6;font-style:italic;margin-bottom:1.1rem" id="dp-notes"></div>
+    <div class="dp-inq">
+      <div class="dp-inq-t">📋 Enquire About This Property</div>
+      <input class="fi" id="inq-n" placeholder="Your name" style="margin-bottom:.42rem">
+      <input class="fi" id="inq-p" placeholder="Phone number" style="margin-bottom:.42rem">
+      <input class="fi" id="inq-b" placeholder="Your budget" style="margin-bottom:.42rem">
+      <input class="fi" id="inq-a" placeholder="Area interested in" style="margin-bottom:.42rem">
+      <textarea class="fi" id="inq-q" rows="2" placeholder="Questions / notes..." style="resize:none;margin-bottom:.42rem"></textarea>
+      <button class="f-sv" onclick="submitInq()">📩 Send Enquiry via WhatsApp</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.42rem;margin-bottom:.44rem">
+      <button class="btn b-g" onclick="callMe()">📞 Call Ynson</button>
+      <button class="btn b-wa" onclick="waMe()">💬 WhatsApp</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.42rem">
+      <button class="btn b-bl" onclick="goTab('appt');closeDp()">📅 Book Viewing</button>
+      <button class="btn b-gh" onclick="saveProp(this)">♡ Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ ADD LISTING MODAL ══ -->
+<div class="mo" id="mo-add" onclick="cMoOut(event,'mo-add')">
+  <div class="ms">
+    <div class="ms-h"></div>
+    <div class="ms-t">➕ New Listing</div>
+    <div class="fg"><label class="fl">Property Name</label><input class="fi" id="f-nm" placeholder="e.g. The Atera KLCC"></div>
+    <div class="fr2">
+      <div class="fg"><label class="fl">Price</label><input class="fi" id="f-pr" placeholder="RM 780k"></div>
+      <div class="fg"><label class="fl">Status</label><select class="fi fsel" id="f-st"><option value="available">Available</option><option value="hot">Hot</option><option value="new">New</option><option value="sold">Sold</option><option value="lux">Luxury</option></select></div>
+    </div>
+    <div class="fg"><label class="fl">Location</label><input class="fi" id="f-lc" placeholder="e.g. Mont Kiara, KL"></div>
+    <div class="fr2">
+      <div class="fg"><label class="fl">Type</label><select class="fi fsel" id="f-ty"><option>Condo</option><option>Semi-D</option><option>Bungalow</option><option>Apartment</option><option>SOHO</option><option>Serviced Apt</option></select></div>
+      <div class="fg"><label class="fl">Developer</label><input class="fi" id="f-dv" placeholder="Developer name"></div>
+    </div>
+    <div class="fr2">
+      <div class="fg"><label class="fl">Bedrooms</label><input class="fi" id="f-bd" type="number" placeholder="3"></div>
+      <div class="fg"><label class="fl">Bathrooms</label><input class="fi" id="f-bth" type="number" placeholder="2"></div>
+    </div>
+    <div class="fr2">
+      <div class="fg"><label class="fl">Size (sqft)</label><input class="fi" id="f-sz" placeholder="1,200"></div>
+      <div class="fg"><label class="fl">Completion</label><input class="fi" id="f-cp" placeholder="Q4 2026"></div>
+    </div>
+    <div class="fg"><label class="fl">Nearby MRT/LRT</label><input class="fi" id="f-mr" placeholder="e.g. Semantan MRT (500m)"></div>
+    <div class="fg"><label class="fl">Facilities</label><input class="fi" id="f-fc" placeholder="Pool, Gym, BBQ, Playground..."></div>
+    <div class="fg"><label class="fl">Description</label><textarea class="fi" id="f-dc" rows="3" placeholder="Property highlights..." style="resize:none"></textarea></div>
+    <div class="fg"><label class="fl">Private Notes</label><textarea class="fi" id="f-nt" rows="2" placeholder="My notes..." style="resize:none"></textarea></div>
+    <button class="f-sv" onclick="saveL()">💾 Save Listing</button>
+    <button class="f-cn" onclick="cMo('mo-add')">Cancel</button>
+  </div>
+</div>
+
+<!-- ══ ADD LEAD MODAL ══ -->
+<div class="mo" id="mo-lead" onclick="cMoOut(event,'mo-lead')">
+  <div class="ms">
+    <div class="ms-h"></div>
+    <div class="ms-t">👤 Add New Lead</div>
+    <div class="fg"><label class="fl">Name</label><input class="fi" id="l-n" placeholder="Customer name"></div>
+    <div class="fr2">
+      <div class="fg"><label class="fl">Phone</label><input class="fi" id="l-p" placeholder="011-XXXX XXXX"></div>
+      <div class="fg"><label class="fl">Budget</label><input class="fi" id="l-b" placeholder="RM 600k"></div>
+    </div>
+    <div class="fg"><label class="fl">Preferred Area</label><input class="fi" id="l-a" placeholder="e.g. KL, PJ, JB"></div>
+    <div class="fr2">
+      <div class="fg"><label class="fl">Status</label><select class="fi fsel" id="l-s"><option value="hot">🔥 Hot</option><option value="warm">⚡ Warm</option><option value="cold">❄️ Cold</option></select></div>
+      <div class="fg"><label class="fl">Follow-up</label><input class="fi" id="l-f" type="date"></div>
+    </div>
+    <div class="fg"><label class="fl">Notes</label><textarea class="fi" id="l-nt" rows="3" placeholder="Lead notes..." style="resize:none"></textarea></div>
+    <button class="f-sv" onclick="saveLead()">💾 Save Lead</button>
+    <button class="f-cn" onclick="cMo('mo-lead')">Cancel</button>
+  </div>
+</div>
+
+<div class="toast" id="toast-el"><span id="t-ic">✅</span><span id="t-msg">Done!</span></div>
+
+<script>
+// ═══════════ DATA ═══════════
+var LS = [
+  {id:1,name:"Skyworld Bukit Jalil — Sky Awani 5",price:"RM 395,000",loc:"Bukit Jalil, KL",type:"Condo",dev:"Skyworld Development Sdn Bhd",bed:3,bath:2,size:"926",comp:"Q4 2025",mrt:"Bukit Jalil LRT (400m)",fac:"Infinity Pool, Gymnasium, BBQ Deck, Co-Working Space, Kids Playground, 24hr Security",desc:"Premium high-rise condo in the heart of Bukit Jalil sports city. Direct LRT access and major highway links. Ideal for first-time buyers and investors seeking modern urban living with full resort-style facilities.",notes:"High demand — units moving fast. Under RM400k with walkable LRT is extremely rare. Best entry-level investment in KL right now. Urgent viewing recommended.",status:"available",fav:true,score:88,img:"linear-gradient(145deg,#0c1835 0%,#122050 42%,#091628 100%)"},
+  {id:2,name:"Tropicana Aman — The Greens",price:"RM 620,000",loc:"Kota Kemuning, Selangor",type:"Condo",dev:"Tropicana Corporation Bhd",bed:3,bath:2,size:"1200",comp:"Q4 2026",mrt:"Kota Kemuning LRT (600m)",fac:"Resort Pool, Gymnasium, Tennis Court, Clubhouse, Jogging Track, 24hr Guardhouse",desc:"Resort-style living surrounded by lush tropical greenery. Spacious 3-bedroom layout with panoramic views. Peaceful township ideal for families wanting suburban living with city connectivity.",notes:"Strong developer track record. Area up 15% in 2 years. Good exit strategy. Family-oriented township with excellent established amenities nearby.",status:"hot",fav:false,score:84,img:"linear-gradient(145deg,#081a0c 0%,#183020 45%,#081e10 100%)"},
+];
+var LEADS = [
+  {id:1,name:"Ahmad Faiz",phone:"012-345 6789",budget:"RM 500k",area:"Bukit Jalil, KL",status:"hot",follow:"2025-08-15",notes:"First-time buyer. Very interested in Skyworld. Needs SPRIND/BSN financing guidance."},
+  {id:2,name:"Jenny Lim",phone:"016-789 0123",budget:"RM 700k",area:"Mont Kiara, KL",status:"warm",follow:"2025-08-20",notes:"Upgrader looking for 3+1 condo. Must have good facilities and KL city view."},
+  {id:3,name:"Raj Kumar",phone:"011-234 5678",budget:"RM 400k",area:"Johor Bahru",status:"cold",follow:"2025-09-01",notes:"Investment buyer. JB preferred for high rental yield. Needs market data."},
+];
+var XP = 1640;
+var AC = {study:14,res:8,run:23,wo:5,bk:2,cl:12};
+var selTsEl = null;
+var editId = null;
+var dP = null;
+
+// ═══════════ PWA ═══════════
+window.addEventListener("beforeinstallprompt",function(e){
+  e.preventDefault(); dP=e;
+  var b=document.getElementById("inst-b"); if(b) b.style.display="flex";
+});
+window.addEventListener("appinstalled",function(){
+  var b=document.getElementById("inst-b"); if(b) b.style.display="none";
+  toast("✅","App installed! Find it on your Home Screen 🎉");
+});
+function installApp(){
+  if(dP){dP.prompt();dP.userChoice.then(function(){dP=null;});}
+  else{toast("📱","iPhone: tap Share → Add to Home Screen\nAndroid: tap Menu → Install App");}
+}
+
+// Register Service Worker for offline PWA
+if("serviceWorker" in navigator){
+  var swCode=[
+    'var C="ynson-v3";',
+    'self.addEventListener("install",function(e){',
+    '  e.waitUntil(caches.open(C).then(function(c){return c.addAll(["./"]);}));',
+    '  self.skipWaiting();',
+    '});',
+    'self.addEventListener("activate",function(e){',
+    '  e.waitUntil(caches.keys().then(function(ks){',
+    '    return Promise.all(ks.filter(function(k){return k!==C;}).map(function(k){return caches.delete(k);}));',
+    '  }));',
+    '});',
+    'self.addEventListener("fetch",function(e){',
+    '  e.respondWith(caches.match(e.request).then(function(r){return r||fetch(e.request);}));',
+    '});'
+  ].join("");
+  try{
+    var bl=new Blob([swCode],{type:"application/javascript"});
+    var url=URL.createObjectURL(bl);
+    navigator.serviceWorker.register(url).catch(function(){});
+  }catch(e){}
+}
+
+// ═══════════ TIME ═══════════
+function updTime(){var n=new Date();document.getElementById("stm").textContent=String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0");}
+updTime();setInterval(updTime,15000);
+
+// ═══════════ TABS ═══════════
+function goTab(t){
+  document.querySelectorAll(".pg").forEach(function(p){p.classList.remove("on")});
+  document.querySelectorAll(".ni").forEach(function(n){n.classList.remove("on")});
+  document.getElementById("pg-"+t).classList.add("on");
+  var ni=document.getElementById("ni-"+t); if(ni) ni.classList.add("on");
+  document.getElementById("cnt").scrollTop=0;
+  if(t==="listings") rA();
+  if(t==="leads") rLeads();
+  if(t==="browse") rC();
+  if(t==="growth") setTimeout(function(){document.getElementById("g-xbf").style.width="82%"},120);
+  if(t==="home") animW();
+  if(t==="appt") rAppt();
+}
+function animW(){setTimeout(function(){document.querySelectorAll(".wbf").forEach(function(e){e.style.height=e.dataset.h;});},200);}
+
+// ═══════════ HELPERS ═══════════
+function stag(s){return{hot:"s-hot",available:"s-av",new:"s-new",sold:"s-sold",lux:"s-lux"}[s]||"s-av";}
+function slab(s){return{hot:"🔥 Hot",available:"✅ Available",new:"🆕 New",sold:"Sold",lux:"💎 Luxury"}[s]||s;}
+function hc(l){
+  return'<div class="hc" onclick="openDp('+l.id+')"><div class="hc-img"><div class="hc-ib" style="background:'+l.img+'"></div><div class="hc-ov"></div><div class="hc-st"><span class="stag '+stag(l.status)+'">'+slab(l.status)+'</span></div><div class="hc-pr">'+l.price+'</div></div><div class="hc-bod"><div class="hc-nm">'+l.name+'</div><div class="hc-lc">📍 '+l.loc+'</div><div class="hc-chips"><span class="chip">🛏 '+l.bed+'</span><span class="chip">📐 '+l.size+'</span></div></div></div>';
+}
+function lc(l,ag){
+  var acts=ag?
+    '<button class="la la-e" onclick="event.stopPropagation();editL('+l.id+')">✏️ Edit</button><button class="la la-s" onclick="event.stopPropagation();shareL('+l.id+')">📤 Share</button><button class="la la-d" onclick="event.stopPropagation();delL('+l.id+')">🗑</button>':
+    '<button class="la la-v" onclick="event.stopPropagation();openDp('+l.id+')">👁 View</button><button class="la la-e" onclick="event.stopPropagation();waMe()">💬 Chat</button><button class="la la-s" onclick="event.stopPropagation();goTab(\'appt\')">📅 Book</button>';
+  return '<div class="lc" onclick="openDp('+l.id+')"><div class="lc-img"><div class="lc-ib" style="background:'+l.img+'"></div><div class="lc-ov"></div><div class="lc-tags"><span class="stag '+stag(l.status)+'">'+slab(l.status)+'</span></div><button class="lc-fav" onclick="event.stopPropagation();toggleFav('+l.id+')" id="fv-'+l.id+'">'+( l.fav?"❤️":"🤍")+'</button><div class="lc-p"><div class="lc-price">'+l.price+'</div><div class="lc-psub">Starting Price</div></div></div><div class="lc-bod"><div class="lc-nm">'+l.name+'</div><div class="lc-dv">'+l.dev+' · '+l.loc+'</div><div class="lc-meta"><span class="chip">🛏 '+l.bed+'</span><span class="chip">🚿 '+l.bath+'</span><span class="chip">📐 '+l.size+' sqft</span><span class="chip">📅 '+l.comp+'</span></div><div class="lc-acts">'+acts+'</div></div></div>';
+}
+
+// ═══════════ RENDER ═══════════
+function rA(f){
+  f=f||"all";
+  var c=document.getElementById("agent-c");
+  var list=f==="all"?LS:LS.filter(function(l){return l.status===f});
+  if(!list.length){c.innerHTML='<div style="text-align:center;padding:2.5rem;color:var(--t3);font-size:.77rem">No listings found</div>';return;}
+  c.innerHTML=list.map(function(l){return lc(l,true)}).join("");
+}
+function rC(f,q){
+  f=f||"all";q=q||"";
+  var list=LS.slice();
+  if(f!=="all") list=list.filter(function(l){
+    if(f==="condo") return l.type==="Condo"||l.type==="Apartment"||l.type==="Serviced Apt";
+    if(f==="landed") return l.type==="Semi-D"||l.type==="Bungalow";
+    return l.status===f;
+  });
+  if(q) list=list.filter(function(l){return [l.name,l.loc,l.dev,l.type].join(" ").toLowerCase().indexOf(q)>=0;});
+  var hot=LS.filter(function(l){return l.status==="hot"||l.score>85;});
+  var nw=LS.filter(function(l){return l.status==="new"||l.status==="available";});
+  var lux=LS.filter(function(l){return l.status==="lux"||l.score>=82;});
+  document.getElementById("hot-s").innerHTML=hot.length?hot.map(hc).join(""):"<div style='padding:0 .5rem;color:var(--t3);font-size:.73rem'>None yet</div>";
+  document.getElementById("new-s").innerHTML=nw.length?nw.map(hc).join(""):"<div style='padding:0 .5rem;color:var(--t3);font-size:.73rem'>None yet</div>";
+  document.getElementById("lux-s").innerHTML=lux.length?lux.map(hc).join(""):"<div style='padding:0 .5rem;color:var(--t3);font-size:.73rem'>None yet</div>";
+  var cc=document.getElementById("cust-c");
+  if(!list.length){cc.innerHTML='<div style="text-align:center;padding:2rem;color:var(--t3);font-size:.77rem">No properties found</div>';return;}
+  cc.innerHTML=list.map(function(l){return lc(l,false)}).join("");
+}
+function fA(f,el){document.querySelectorAll("#pg-listings .pl").forEach(function(p){p.classList.remove("on")});el.classList.add("on");rA(f);}
+function fC(f,el){document.querySelectorAll("#pg-browse .pl").forEach(function(p){p.classList.remove("on")});el.classList.add("on");rC(f);}
+function doSearch(){rC("all",document.getElementById("srch-i").value.toLowerCase());}
+
+// ═══════════ DETAIL ═══════════
+function openDp(id){
+  var l=LS.find(function(x){return x.id===id}); if(!l) return;
+  document.getElementById("dp-price").textContent=l.price;
+  document.getElementById("dp-nm").textContent=l.name;
+  document.getElementById("dp-dv").textContent=l.dev+" · "+l.loc;
+  document.getElementById("dp-stag").textContent=slab(l.status);
+  document.getElementById("dp-stag").className="stag "+stag(l.status);
+  document.getElementById("dp-sn").textContent=l.score;
+  document.getElementById("dp-desc").textContent=l.desc;
+  document.getElementById("dp-notes").textContent=l.notes;
+  document.getElementById("dp-galb").style.background=l.img;
+  document.getElementById("dp-chips").innerHTML='<span class="chip">🏠 '+l.type+'</span><span class="chip">🛏 '+l.bed+' Bed</span><span class="chip">🚿 '+l.bath+' Bath</span><span class="chip">📐 '+l.size+' sqft</span><span class="chip">📅 '+l.comp+'</span>';
+  document.getElementById("dp-hg").innerHTML='<div class="dp-hi"><div class="dp-hil">Price</div><div class="dp-hiv">'+l.price+'</div></div><div class="dp-hi"><div class="dp-hil">Size</div><div class="dp-hiv">'+l.size+' sqft</div></div><div class="dp-hi"><div class="dp-hil">Beds</div><div class="dp-hiv">'+l.bed+'</div></div><div class="dp-hi"><div class="dp-hil">Baths</div><div class="dp-hiv">'+l.bath+'</div></div><div class="dp-hi"><div class="dp-hil">Completion</div><div class="dp-hiv">'+l.comp+'</div></div><div class="dp-hi"><div class="dp-hil">Inv. Score</div><div class="dp-hiv g">'+l.score+'/100</div></div>';
+  document.getElementById("dp-fac").innerHTML=(l.fac||"Pool, Gym").split(",").map(function(f){return'<div class="dp-fi">'+f.trim()+'</div>'}).join("");
+  document.getElementById("dp-mrt").innerHTML='<div class="dp-mrt">🚇 '+l.mrt+'</div>';
+  document.getElementById("dp").classList.add("on");
+}
+function closeDp(){document.getElementById("dp").classList.remove("on");}
+function shareProp(){
+  if(navigator.share){navigator.share({title:"Ynson Property",text:"Check out this property! Contact Ynson: 011-1140 9590",url:window.location.href});}
+  else{toast("📤","Copy the URL and share with friends!");}
+}
+function saveProp(btn){
+  var saved=btn.textContent.includes("♡");
+  btn.textContent=saved?"♥ Saved":"♡ Save";
+  toast(saved?"❤️":"🤍",saved?"Saved to favourites!":"Removed from saved");
+}
+
+// ═══════════ LEADS ═══════════
+function rLeads(){
+  document.getElementById("ll-list").innerHTML=LEADS.map(function(l){
+    return'<div class="ll" onclick="toast('👤',''+l.name+' · '+l.phone+'')"><div class="ll-av">'+l.name.charAt(0)+'</div><div class="ll-in"><div class="ll-n">'+l.name+'</div><div class="ll-b">'+l.budget+'</div><div class="ll-a">📍 '+l.area+'</div><div class="ll-f">📅 '+( l.follow||"Not set")+'</div><div style="font-size:.58rem;color:var(--t3);margin-top:.17rem;line-height:1.4">'+l.notes+'</div></div><div class="ll-d d-'+l.status+'"></div></div>';
+  }).join("");
+}
+
+// ═══════════ XP ═══════════
+function addXP(t,a,el,u){
+  XP+=a; AC[t]=(AC[t]||0)+1;
+  var e=document.getElementById(el); if(e) e.innerHTML=AC[t]+' <span>'+u+'</span>';
+  document.getElementById("gxp-v").textContent=XP.toLocaleString();
+  document.getElementById("g-xbf").style.width=Math.min(((XP-1000)/1000)*100,100)+"%";
+  toast("⚡","+"+a+" XP! Total: "+XP.toLocaleString());
+}
+
+// ═══════════ MODALS ═══════════
+function openAddMo(){editId=null;document.getElementById("mo-add").classList.add("on");}
+function openLeadMo(){document.getElementById("mo-lead").classList.add("on");}
+function cMo(id){document.getElementById(id).classList.remove("on");}
+function cMoOut(e,id){if(e.target===document.getElementById(id))cMo(id);}
+
+function saveL(){
+  var nm=document.getElementById("f-nm").value.trim();
+  if(!nm){toast("⚠️","Enter property name");return;}
+  var o={id:editId||Date.now(),name:nm,price:document.getElementById("f-pr").value||"TBD",loc:document.getElementById("f-lc").value||"Malaysia",type:document.getElementById("f-ty").value,dev:document.getElementById("f-dv").value||"Developer",bed:+document.getElementById("f-bd").value||3,bath:+document.getElementById("f-bth").value||2,size:document.getElementById("f-sz").value||"1000",comp:document.getElementById("f-cp").value||"2026",mrt:document.getElementById("f-mr").value||"Check with agent",fac:document.getElementById("f-fc").value||"Pool, Gym",desc:document.getElementById("f-dc").value||"",notes:document.getElementById("f-nt").value||"",status:document.getElementById("f-st").value,fav:false,score:80+Math.floor(Math.random()*13),img:"linear-gradient(145deg,hsl("+Math.floor(Math.random()*360)+",30%,8%),hsl("+Math.floor(Math.random()*360)+",40%,14%))"};
+  if(editId) LS=LS.map(function(l){return l.id===editId?o:l});
+  else LS.push(o);
+  cMo("mo-add"); rA();
+  document.getElementById("hs-l").textContent=LS.length;
+  toast("✅","Saved: "+nm);
+  ["f-nm","f-pr","f-lc","f-dv","f-bd","f-bth","f-sz","f-cp","f-mr","f-fc","f-dc","f-nt"].forEach(function(i){var e=document.getElementById(i);if(e)e.value="";});
+}
+function editL(id){
+  editId=id; var l=LS.find(function(x){return x.id===id});
+  var m={nm:"name",pr:"price",lc:"loc",dv:"dev",sz:"size",cp:"comp",mr:"mrt",fc:"fac",dc:"desc",nt:"notes"};
+  Object.keys(m).forEach(function(k){var e=document.getElementById("f-"+k);if(e)e.value=l[m[k]]||"";});
+  document.getElementById("f-bd").value=l.bed; document.getElementById("f-bth").value=l.bath;
+  document.getElementById("f-st").value=l.status; document.getElementById("f-ty").value=l.type;
+  openAddMo();
+}
+function delL(id){LS=LS.filter(function(x){return x.id!==id});rA();document.getElementById("hs-l").textContent=LS.length;toast("🗑","Deleted");}
+function toggleFav(id){var l=LS.find(function(x){return x.id===id});if(l){l.fav=!l.fav;rA();toast(l.fav?"❤️":"🤍",l.fav?"Saved":"Removed");}}
+function shareL(id){var l=LS.find(function(x){return x.id===id});toast("📤","Sharing: "+l.name);}
+
+function saveLead(){
+  var n=document.getElementById("l-n").value.trim();
+  if(!n){toast("⚠️","Enter name");return;}
+  LEADS.push({id:Date.now(),name:n,phone:document.getElementById("l-p").value||"",budget:document.getElementById("l-b").value||"TBD",area:document.getElementById("l-a").value||"",status:document.getElementById("l-s").value,follow:document.getElementById("l-f").value||"",notes:document.getElementById("l-nt").value||""});
+  cMo("mo-lead"); rLeads();
+  document.getElementById("hs-ld").textContent=LEADS.length;
+  toast("✅","Lead saved: "+n);
+}
+
+// ═══════════ APPOINTMENT ═══════════
+function rAppt(){
+  var days=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  var n=new Date(); var h="";
+  for(var i=0;i<7;i++){var d=new Date(n);d.setDate(n.getDate()+i);var di=d.getDay()===0?6:d.getDay()-1;h+='<div class="ad'+( i===0?" sel":"")+'" onclick="selAd(this)"><div class="ad-d">'+days[di]+'</div><div class="ad-n">'+d.getDate()+'</div></div>';}
+  document.getElementById("apt-dates").innerHTML=h;
+}
+function selAd(el){document.querySelectorAll(".ad").forEach(function(e){e.classList.remove("sel")});el.classList.add("sel");}
+function selTs(el){if(el.classList.contains("na"))return;document.querySelectorAll(".ts").forEach(function(e){e.classList.remove("sel")});el.classList.add("sel");selTsEl=el;}
+function bookAppt(){
+  var n=document.getElementById("ap-n").value.trim();var p=document.getElementById("ap-p").value.trim();
+  if(!n||!p){toast("⚠️","Please enter your name and phone number");return;}
+  if(!selTsEl){toast("⚠️","Please select a time slot");return;}
+  var sel=document.querySelector(".ad.sel");
+  var dt=sel?sel.querySelector(".ad-n").textContent:"TBD";
+  var msg="Hi Ynson! I would like to book a property viewing.\n\nName: "+n+"\nPhone: "+p+"\nDate: "+dt+"\nTime: "+selTsEl.textContent+"\nProperty: "+(document.getElementById("ap-pr").value||"TBD")+"\nNotes: "+(document.getElementById("ap-nt").value||"None");
+  toast("✅","Booking confirmed! Opening WhatsApp...");
+  setTimeout(function(){waMe(msg);},800);
+}
+
+// ═══════════ AI ASSISTANT ═══════════
+var AIR={
+  mrt:"Great choice! Under RM500k near MRT access:\n\n🏙 Skyworld Bukit Jalil Sky Awani 5\n• Price: RM 395,000 (Starting)\n• 3 Beds | 926 sqft | LRT 400m walkable\n• Investment Score: 88/100\n• Completion: Q4 2025\n\nThis is extremely rare — under RM400k with walkable LRT. Units are selling fast! Book a viewing with Ynson today 📅",
+  johor:"Johor Bahru is a STRONG BUY! 🚀\n\n✅ Forest City SEZ — massive foreign investment\n✅ RTS Link to Singapore launching soon\n✅ Rental yields: 6-7%+ (highest in Malaysia)\n✅ Prices up 18% in 2024\n✅ Still very affordable vs KL\n\nGolden window: 2025-2027 before normalisation. Contact Ynson for JB listings: 011-1140 9590 📞",
+  first:"Top areas for first-time buyers in KL 2025:\n\n🥇 Bukit Jalil — RM 350-500k | LRT, growing fast\n🥈 Cyberjaya — RM 280-450k | Tech hub, low entry\n🥉 Kepong / Desa Setapak — RM 260-400k | Affordable\n🏅 Setia Alam — RM 350-550k | Township living\n\nTop pick: Skyworld Bukit Jalil at RM 395k! Call Ynson: 011-1140 9590 📞",
+  roi:"Bukit Jalil ROI Analysis 2025:\n\n📈 Capital appreciation: 4-5% per year\n💰 Rental yield: 5.2-5.8%\n🚇 LRT access = premium rental demand\n🏆 Sports hub = high year-round occupancy\n🎯 Very liquid secondary market\n\nSkyworld Sky Awani 5 at RM 395k = best entry-level investment in KL right now!",
+  bed3:"Available 3-bedroom listings:\n\n🏙 Skyworld Bukit Jalil — RM 395,000\n   3 Bed | 926 sqft | LRT 400m | Score: 88\n\n🌿 Tropicana Aman — RM 620,000\n   3 Bed | 1,200 sqft | Resort living | Score: 84\n\nBoth excellent! Urban or resort lifestyle? WhatsApp Ynson to arrange a viewing: 011-1140 9590 💬",
+  loan:"Malaysia Home Loan Guide 2025 🏦\n\n1️⃣ Check CCRIS/CTOS credit report first\n2️⃣ Aim for DSR below 60-65%\n3️⃣ Save 10% down payment + 3-4% legal fees\n4️⃣ Compare: Maybank, CIMB, RHB, BSN\n5️⃣ Use SPRIND for first home if eligible\n\nRate: 3.75-4.5% p.a. | Up to 90% margin\nYnson can refer you to trusted mortgage consultants! 📞"
+};
+function getAI(q){
+  var l=q.toLowerCase();
+  if(l.indexOf("500")>=0||l.indexOf("mrt")>=0||l.indexOf("afford")>=0) return AIR.mrt;
+  if(l.indexOf("johor")>=0||l.indexOf("jb")>=0) return AIR.johor;
+  if(l.indexOf("first")>=0||l.indexOf("beginner")>=0||l.indexOf("start")>=0) return AIR.first;
+  if(l.indexOf("roi")>=0||l.indexOf("return")>=0||l.indexOf("yield")>=0||l.indexOf("bukit jalil")>=0) return AIR.roi;
+  if(l.indexOf("3 bed")>=0||l.indexOf("bedroom")>=0||l.indexOf("3bed")>=0) return AIR.bed3;
+  if(l.indexOf("loan")>=0||l.indexOf("finance")>=0||l.indexOf("bank")>=0) return AIR.loan;
+  return "Great question! Current Malaysian market highlights:\n\n📍 KL hotspots: Bukit Jalil, Mont Kiara, KLCC, PJ\n📍 High yield: Johor Bahru, Cyberjaya, Setia Alam\n📈 Market up 8-15% in 2024\n\nFor personalised advice, contact Ynson:\n📞 011-1140 9590\n💬 wa.me/601111409590";
+}
+function askAI(q){document.getElementById("ai-inp").value=q;sendAI();}
+function sendAI(){
+  var inp=document.getElementById("ai-inp"); var q=inp.value.trim(); if(!q) return;
+  var m=document.getElementById("ai-msgs");
+  m.innerHTML+='<div class="am am-u">'+q+'</div>';
+  inp.value=""; m.scrollTop=m.scrollHeight;
+  setTimeout(function(){m.innerHTML+='<div class="am am-ai" style="white-space:pre-line">'+getAI(q)+'</div>';m.scrollTop=m.scrollHeight;},700);
+}
+
+// ═══════════ INQUIRY ═══════════
+function submitInq(){
+  var n=document.getElementById("inq-n").value.trim(); var p=document.getElementById("inq-p").value.trim();
+  if(!n||!p){toast("⚠️","Enter name and phone");return;}
+  var msg="Hi Ynson! Property enquiry from your app.\n\nName: "+n+"\nPhone: "+p+"\nBudget: "+(document.getElementById("inq-b").value||"TBD")+"\nArea: "+(document.getElementById("inq-a").value||"Not specified")+"\nMessage: "+(document.getElementById("inq-q").value||"I am interested in this property.");
+  toast("📩","Enquiry sent! Opening WhatsApp...");
+  setTimeout(function(){waMe(msg);},800);
+}
+
+// ═══════════ ANALYTICS ═══════════
+var SUMS=["Excellent week, Ynson! 🌟 12 calls — above target! 14 study hours shows serious REN dedication. 23km running = elite discipline. Ahmad Faiz is your hottest lead — call him this weekend. 30% toward your first deal. Push harder! 🚀","Strong momentum! 📈 Call volume +33% vs last week. Both listings are in prime demand areas. Bukit Jalil unit at RM395k — push harder on social media. Tip: send Jenny Lim a comparison report. Top agent trajectory is clear! 💎","Building something real, Ynson. 🏆 Property knowledge + fitness + mindset = complete package. Schedule 2 more viewings this week. Ahmad Faiz: 3 touchpoints = ready to commit. BMW M4 by 27 still on track! 🔑"];
+var SI=0;
+function genSum(){document.getElementById("ai-stx").textContent=SUMS[SI++%SUMS.length];toast("✨","AI summary generated!");}
+
+// ═══════════ CONTACT ═══════════
+function callMe(){window.location.href="tel:01111409590";toast("📞","Calling 011-1140 9590...");}
+function waMe(m){var msg=encodeURIComponent(m||"Hi Ynson! I found your app and I am interested in a property. Can we chat? 🏠");window.open("https://wa.me/601111409590?text="+msg,"_blank");toast("💬","Opening WhatsApp...");}
+
+// ═══════════ TOAST ═══════════
+var TT;
+function toast(ic,msg){
+  document.getElementById("t-ic").textContent=ic; document.getElementById("t-msg").textContent=msg;
+  var t=document.getElementById("toast-el"); t.classList.add("on"); clearTimeout(TT);
+  TT=setTimeout(function(){t.classList.remove("on");},3000);
+}
+
+// ═══════════ QUOTES ═══════════
+var QS=[{t:"The best investment on earth is earth.",a:"— Louis Glickman"},{t:"Real estate cannot be lost or stolen, nor carried away.",a:"— Franklin D. Roosevelt"},{t:"Buy land, they are not making it anymore.",a:"— Mark Twain"},{t:"Ninety percent of all millionaires become so through owning real estate.",a:"— Andrew Carnegie"},{t:"Do not wait to buy real estate. Buy and wait.",a:"— T. Harv Eker"},{t:"Success is the sum of small efforts, repeated every day.",a:"— Robert Collier"}];
+var QI=Math.floor(Math.random()*QS.length);
+function rotQ(){var q=QS[QI++%QS.length];document.getElementById("qt-t").textContent=q.t;document.getElementById("qt-a").textContent=q.a;}
+setInterval(rotQ,10000);
+
+// ═══════════ INIT ═══════════
+setTimeout(function(){
+  document.getElementById("splash").classList.add("out");
+  setTimeout(function(){document.getElementById("splash").style.display="none";},1050);
+  rA(); rLeads(); rC(); animW();
+  setTimeout(function(){document.getElementById("g-xbf").style.width="82%";},600);
+  toast("👋","Welcome! 曾垠升 · Ynson Property 🏙️");
+},2400);
+</script>
+</body>
+</html>
